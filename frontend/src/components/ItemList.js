@@ -50,35 +50,55 @@ export default function ItemList() {
   
   // Function to update items.
   async function updateItem(id, data) {
-    const res = await fetch(`${ENDPOINT}/items/${id}/`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-    });
-    if (res.ok) {
-      fetchItems();
-      setSelected(null);
-      toast({ title: "Item updated", status: "success", duration: 2000 });
-    } else {
-      const body = await res.json();
-      toast({ title: "Error updating item", description: JSON.stringify(body['non_field_errors'][0]), status: "error" });
+    try{
+      const res = await fetch(`${ENDPOINT}/items/${id}/`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (res.ok) {
+        fetchItems();
+        setSelected(null);
+        toast({ title: "Item updated", status: "success", duration: 2000 });
+      } else {
+        const body = await res.json();
+        toast({ title: "Error updating item", description: JSON.stringify(body['non_field_errors'][0]), status: "error" });
+      }
+    }
+    catch (err) {
+      toast({
+        title: "Network error",
+        description: "Check network connection",
+        status: "error",
+        duration: 3000,
+      });
     }
   }
 
   // Function to create items.
   async function createItem(data) {
-    const res = await fetch(`${ENDPOINT}/items/`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-    });
-    if (res.status === 201) {
-      fetchItems();
-      toast({ title: "Item created", status: "success", duration: 2000 });
-    } else {
-      const body = await res.json();
-      toast({ title: "Error creating item", description: JSON.stringify(body['non_field_errors'][0]), status: "error" });
+    try{
+      const res = await fetch(`${ENDPOINT}/items/`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (res.status === 201) {
+        fetchItems();
+        toast({ title: "Item created", status: "success", duration: 2000 });
+      } else {
+        const body = await res.json();
+        toast({ title: "Error creating item", description: JSON.stringify(body['non_field_errors'][0]), status: "error" });
+      }
     }
+    catch (err) {
+      toast({
+        title: "Network error",
+        description: "Check network connection",
+        status: "error",
+        duration: 3000,
+      });
+    } 
   }
 
   // Function to delete items.
