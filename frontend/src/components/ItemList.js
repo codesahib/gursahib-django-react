@@ -15,6 +15,7 @@ import {
   useToast,
 } from "@chakra-ui/react";
 import ItemDetail from "./ItemDetail";
+import ItemForm from "./ItemForm";
 
 const ENDPOINT = process.env.DJANGO_APP_ENDPOINT || "http://localhost:8000/api";
 
@@ -61,11 +62,28 @@ export default function ItemList() {
     }
   }
 
+  async function createItem(data) {
+    const res = await fetch(`${ENDPOINT}/items/`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    if (res.status === 201) {
+      fetchItems();
+      toast({ title: "Item created", status: "success", duration: 2000 });
+    } else {
+      const body = await res.json();
+      toast({ title: "Error creating item", description: JSON.stringify(body), status: "error" });
+    }
+  }
+
   return (
     <Box maxW="700px" mx="auto" mt={10} p={5}>
       <Heading mb={6} textAlign="center">
         Item Manager
       </Heading>
+
+      <ItemForm onCreate={createItem} />
 
       {loading && (
         <Flex justify="center" mt={5}>
