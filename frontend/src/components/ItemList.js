@@ -180,7 +180,7 @@ export default function ItemList() {
               <Button colorScheme="blue" size="sm" onClick={() => setSelected(item)}>
                 View / Edit
               </Button>
-              <Button colorScheme="red" ml={2} onClick={() => deleteItem(item.id)}>Delete</Button>
+              <Button colorScheme="red" size="sm" style={{margin: "0 5px"}} onClick={() => deleteItem(item.id)}>Delete</Button>
             </CardBody>
           </Card>
         ))}
