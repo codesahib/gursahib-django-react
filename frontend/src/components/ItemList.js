@@ -58,7 +58,7 @@ export default function ItemList() {
       toast({ title: "Item updated", status: "success", duration: 2000 });
     } else {
       const body = await res.json();
-      toast({ title: "Error updating item", description: JSON.stringify(body), status: "error" });
+      toast({ title: "Error updating item", description: JSON.stringify(body['non_field_errors'][0]), status: "error" });
     }
   }
 
@@ -73,7 +73,7 @@ export default function ItemList() {
       toast({ title: "Item created", status: "success", duration: 2000 });
     } else {
       const body = await res.json();
-      toast({ title: "Error creating item", description: JSON.stringify(body), status: "error" });
+      toast({ title: "Error creating item", description: JSON.stringify(body['non_field_errors'][0]), status: "error" });
     }
   }
 
