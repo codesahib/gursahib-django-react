@@ -16,6 +16,7 @@ export default function ItemForm({ onCreate }) {
     setGroups(DEFAULT_GROUPS); 
     setGroup(DEFAULT_GROUPS[0]);
   }
+
   useEffect(() => {
     async function loadGroups() {
       try {
@@ -23,8 +24,8 @@ export default function ItemForm({ onCreate }) {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         if (data.length > 0) {
-          setGroups(data.map((g) => g.name));
-          setGroup(data[0].name); // default to first group
+          setGroups(data);
+          setGroup(data[0]); // default to first group
         } else {
           setDefaultGroups() // fallback if API returns empty
         }
