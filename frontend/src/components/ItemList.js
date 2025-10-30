@@ -17,6 +17,7 @@ import {
 import ItemDetail from "./ItemDetail";
 import ItemForm from "./ItemForm";
 
+// Define the backend endpoint
 const ENDPOINT = process.env.DJANGO_APP_ENDPOINT || "http://localhost:8000/api";
 
 export default function ItemList() {
@@ -25,6 +26,7 @@ export default function ItemList() {
   const [loading, setLoading] = useState(false);
   const toast = useToast();
 
+  // Fetch the items on initial render
   useEffect(() => {
     fetchItems();
   }, []);
@@ -46,6 +48,7 @@ export default function ItemList() {
     }
   }
   
+  // Function to update items.
   async function updateItem(id, data) {
     const res = await fetch(`${ENDPOINT}/items/${id}/`, {
       method: "PATCH",
@@ -62,6 +65,7 @@ export default function ItemList() {
     }
   }
 
+  // Function to create items.
   async function createItem(data) {
     const res = await fetch(`${ENDPOINT}/items/`, {
       method: "POST",
@@ -77,6 +81,51 @@ export default function ItemList() {
     }
   }
 
+  // Function to delete items.
+  async function deleteItem(id) {
+    if (!window.confirm("Are you sure you want to delete this item?")) return;
+    try {
+      const res = await fetch(`${ENDPOINT}/items/${id}/`, {
+        method: "DELETE",
+      });
+
+      if (res.status === 204) {
+        setItems(items.filter((item) => item.id !== id));
+        toast({
+          title: "Item deleted",
+          status: "success",
+          duration: 2000,
+        });
+      } else if (res.status === 404) {
+        toast({
+          title: "Item not found",
+          status: "warning",
+          duration: 2000,
+        });
+      } else {
+        toast({
+          title: "Error deleting item",
+          status: "error",
+          duration: 2000,
+        });
+      }
+    } catch (err) {
+      toast({
+        title: "Network error",
+        description: err.message,
+        status: "error",
+        duration: 3000,
+      });
+    }
+  }
+
+
+  /*
+  Render the following items
+  1. Page heading
+  2. Item form - To add new items
+  3. A container to list the current items
+  */
   return (
     <Box maxW="700px" mx="auto" mt={10} p={5}>
       <Heading mb={6} textAlign="center">
@@ -98,18 +147,19 @@ export default function ItemList() {
         </Alert>
       )}
       <Stack spacing={3} mt={5}>
-        {items.map((it) => (
-          <Card key={it.id} shadow="md" borderWidth="1px">
+        {items.map((item) => (
+          <Card key={item.id} shadow="md" borderWidth="1px">
             <CardHeader fontWeight="bold">
-              {it.name}{" "}
+              {item.name}{" "}
               <Text as="span" color="gray.500" fontSize="sm">
-                ({it.group})
+                ({item.group})
               </Text>
             </CardHeader>
             <CardBody pt={0}>
-              <Button colorScheme="blue" size="sm" onClick={() => setSelected(it)}>
+              <Button colorScheme="blue" size="sm" onClick={() => setSelected(item)}>
                 View / Edit
               </Button>
+              <Button colorScheme="red" ml={2} onClick={() => deleteItem(item.id)}>Delete</Button>
             </CardBody>
           </Card>
         ))}
