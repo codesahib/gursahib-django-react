@@ -35,6 +35,7 @@ export default function ItemList() {
     setLoading(true);
     try {
       const res = await fetch(`${ENDPOINT}/items/`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       setItems(data);
     } catch (err) {
@@ -83,7 +84,7 @@ export default function ItemList() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      if (res.status === 201) {
+      if (res.ok) {
         fetchItems();
         toast({ title: "Item created", status: "success", duration: 2000 });
       } else {
