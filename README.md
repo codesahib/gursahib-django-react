@@ -59,3 +59,10 @@ python manage.py runserver
 cd backend
 python manage.py test items
 ```
+
+### APIs
+1. GET /api/items/: List all items.
+2. POST /api/items/: Create a new item.
+3. PATCH /api/items/{id}/: Update an existing item.
+4. GET /api/items/{id}/: Get a specific item by its ID.
+5. GET /api/groups/: Get the list of groups
