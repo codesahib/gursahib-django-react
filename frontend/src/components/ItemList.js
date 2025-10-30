@@ -14,6 +14,7 @@ import {
   Flex,
   useToast,
 } from "@chakra-ui/react";
+import ItemDetail from "./ItemDetail";
 
 const ENDPOINT = process.env.DJANGO_APP_ENDPOINT || "http://localhost:8000/api";
 
@@ -41,6 +42,22 @@ export default function ItemList() {
       });
     } finally {
       setLoading(false);
+    }
+  }
+  
+  async function updateItem(id, data) {
+    const res = await fetch(`${ENDPOINT}/items/${id}/`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    if (res.ok) {
+      fetchItems();
+      setSelected(null);
+      toast({ title: "Item updated", status: "success", duration: 2000 });
+    } else {
+      const body = await res.json();
+      toast({ title: "Error updating item", description: JSON.stringify(body), status: "error" });
     }
   }
 
@@ -79,6 +96,9 @@ export default function ItemList() {
           </Card>
         ))}
       </Stack>
+      {selected && (
+        <ItemDetail item={selected} onUpdate={updateItem} onClose={() => setSelected(null)} />
+      )}
     </Box>
   );
 }
