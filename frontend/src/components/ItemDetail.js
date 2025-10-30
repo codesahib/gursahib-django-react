@@ -49,6 +49,22 @@ export default function ItemDetail({ item, onUpdate, onClose }) {
               <option>Secondary</option>
             </Select>
           </FormControl>
+          <FormControl mb={3}>
+            <FormLabel>Created At</FormLabel>
+            <Input
+              value={new Date(item.created_at).toLocaleString()}
+              isReadOnly
+              variant="filled"
+            />
+          </FormControl>
+          <FormControl>
+            <FormLabel>Updated At</FormLabel>
+            <Input
+              value={new Date(item.updated_at).toLocaleString()}
+              isReadOnly
+              variant="filled"
+            />
+          </FormControl>
         </ModalBody>
         <ModalFooter>
           <Button colorScheme="blue" onClick={save} isLoading={saving}>Save</Button>
