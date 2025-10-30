@@ -53,3 +53,9 @@ python manage.py migrate
 ```
 python manage.py runserver
 ```
+
+### Running the tests
+```
+cd backend
+python manage.py test items
+```
