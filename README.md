@@ -36,17 +36,16 @@ By default, the frontend runs on `http://localhost:3000` and will call the backe
 ### Running the backend
 1. Install and activate a virtual env
 ```
-cd gursahib-django-react
+cd gursahib-django-react/backend
 python -m venv venv
 source venv/bin/activate or venv/Scripts/activate
 ```
-2. Install Django
+2. Install Django and other requirements
 ```
-pip install django
+pip install -r requirements.txt
 ```
 3. Setup migrations
 ```
-cd backend
 python manage.py makemigrations
 python manage.py migrate
 ```
