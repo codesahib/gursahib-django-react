@@ -1,8 +1,9 @@
 from django.test import TestCase
-from rest_framework.test import APIClient
+from rest_framework.test import APIClient, APITestCase
 from rest_framework import status
 from .models import Item
 from django.db import IntegrityError, transaction
+from django.urls import reverse
 
 
 class ItemModelTest(TestCase):
@@ -49,3 +50,15 @@ class ItemAPITest(TestCase):
     def test_get_item_404(self):
         response = self.client.get("/api/items/999/")
         self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+class GroupAPITest(APITestCase):
+    def test_fetch_groups(self):
+        """
+        Test that the /groups/ endpoint returns the correct list of groups.
+        """
+        url = reverse('group-list')  # points to path('groups/', group_list)
+        response = self.client.get(url)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        # Should match the Item.GROUP_CHOICES values
+        expected_groups = [g[0] for g in Item.GROUP_CHOICES]
+        self.assertEqual(response.json(), expected_groups)
