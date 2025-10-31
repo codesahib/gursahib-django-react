@@ -30,12 +30,13 @@ npm install
 npm start
 ```
 
-By default the frontend runs on `http://localhost:3000` and will call the backend at `http://localhost:8000/api`
+By default, the frontend runs on `http://localhost:3000` and will call the backend at `http://localhost:8000/api`
 
 
 ### Running the backend
-1. Install and activate virtual env
+1. Install and activate a virtual env
 ```
+cd gursahib-django-react
 python -m venv venv
 source venv/bin/activate or venv/Scripts/activate
 ```
