@@ -11,7 +11,7 @@ A runnable small Django REST API and a React single-page app.
 
 ---
 
-### Setup the system
+## Setup the system
 1. Download and install Node.js: https://nodejs.org/en/download
 2. Confirm Node.js is installed in the system
 ```
@@ -22,7 +22,7 @@ node -v
 python --version
 ```
 
-### Running the frontend
+## Running the frontend
 
 ```
 cd frontend
@@ -33,7 +33,7 @@ npm start
 By default, the frontend runs on `http://localhost:3000` and will call the backend at `http://localhost:8000/api`
 
 
-### Running the backend
+## Running the backend
 1. Install and activate a virtual env
 ```
 cd gursahib-django-react/backend
@@ -54,13 +54,13 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-### Running the tests
+## Running the tests
 ```
 cd backend
 python manage.py test items
 ```
 
-### APIs
+## APIs
 1. GET /api/items/: List all items.
 2. POST /api/items/: Create a new item.
 3. PATCH /api/items/{id}/: Update an existing item.
