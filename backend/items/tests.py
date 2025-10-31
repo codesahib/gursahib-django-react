@@ -18,3 +18,34 @@ class ItemModelTest(TestCase):
         item2 = Item.objects.create(name="Rock", group=Item.SECONDARY)
         self.assertEqual(item2.name, "Rock")
         self.assertEqual(item2.group, Item.SECONDARY)
+
+class ItemAPITest(TestCase):
+    '''
+    Basic tests for API endpoints
+    '''
+    def setUp(self):
+        self.client = APIClient()
+        self.item_data = {"name": "Pebble", "group": "Primary"}
+
+    def test_create_item(self):
+        response = self.client.post("/api/items/", self.item_data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(Item.objects.count(), 1)
+        self.assertEqual(Item.objects.first().name, "Pebble")
+
+    def test_list_items(self):
+        Item.objects.create(name="Rock", group="Primary")
+        response = self.client.get("/api/items/")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(response.json()), 1)
+
+    def test_update_item(self):
+        item = Item.objects.create(name="Rock", group="Primary")
+        response = self.client.patch(f"/api/items/{item.id}/", {"name": "Stone"}, format='json')
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        item.refresh_from_db()
+        self.assertEqual(item.name, "Stone")
+
+    def test_get_item_404(self):
+        response = self.client.get("/api/items/999/")
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
